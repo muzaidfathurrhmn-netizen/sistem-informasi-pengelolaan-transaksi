@@ -1,4 +1,4 @@
-import React, { useState } from 'react'
+import React, { useState, useEffect } from 'react'
 import { ShieldAlert } from 'lucide-react'
 import {
   initialTransactions,
@@ -17,6 +17,27 @@ import { TransaksiPage } from './pages/TransaksiPage'
 import { ValidasiPage } from './pages/ValidasiPage'
 import { RiwayatPage } from './pages/RiwayatPage'
 import { LoginPage } from './pages/LoginPage'
+
+// localStorage keys
+const STORAGE_KEYS = {
+  TRANSACTIONS: 'transactions',
+  PRODUCTS: 'productData',
+  NUMBERS: 'numberData',
+  VALIDATION_LOGS: 'validationLogs',
+}
+
+// Helper to safely load data from localStorage with fallback
+const loadFromStorage = (key, fallback) => {
+  try {
+    const saved = localStorage.getItem(key)
+    if (saved !== null) {
+      return JSON.parse(saved)
+    }
+  } catch (error) {
+    console.error(`Error loading ${key} from localStorage:`, error)
+  }
+  return fallback
+}
 
 export default function App() {
   const [page, setPage] = useState('Dashboard')
@@ -40,11 +61,52 @@ export default function App() {
     setMobileOpen(false)
   }
 
-  // Data states (in-memory dummy data)
-  const [transactions, setTransactions] = useState(initialTransactions)
-  const [productData, setProductData] = useState(initialProducts)
-  const [numberData, setNumberData] = useState(initialNumbers)
-  const [validationLogs, setValidationLogs] = useState(initialValidationLogs)
+  // Data states (persisted via localStorage with initial fallback)
+  const [transactions, setTransactions] = useState(() =>
+    loadFromStorage(STORAGE_KEYS.TRANSACTIONS, initialTransactions)
+  )
+  const [productData, setProductData] = useState(() =>
+    loadFromStorage(STORAGE_KEYS.PRODUCTS, initialProducts)
+  )
+  const [numberData, setNumberData] = useState(() =>
+    loadFromStorage(STORAGE_KEYS.NUMBERS, initialNumbers)
+  )
+  const [validationLogs, setValidationLogs] = useState(() =>
+    loadFromStorage(STORAGE_KEYS.VALIDATION_LOGS, initialValidationLogs)
+  )
+
+  // Auto-sync data states to localStorage on every change
+  useEffect(() => {
+    try {
+      localStorage.setItem(STORAGE_KEYS.TRANSACTIONS, JSON.stringify(transactions))
+    } catch (error) {
+      console.error('Error saving transactions to localStorage:', error)
+    }
+  }, [transactions])
+
+  useEffect(() => {
+    try {
+      localStorage.setItem(STORAGE_KEYS.PRODUCTS, JSON.stringify(productData))
+    } catch (error) {
+      console.error('Error saving productData to localStorage:', error)
+    }
+  }, [productData])
+
+  useEffect(() => {
+    try {
+      localStorage.setItem(STORAGE_KEYS.NUMBERS, JSON.stringify(numberData))
+    } catch (error) {
+      console.error('Error saving numberData to localStorage:', error)
+    }
+  }, [numberData])
+
+  useEffect(() => {
+    try {
+      localStorage.setItem(STORAGE_KEYS.VALIDATION_LOGS, JSON.stringify(validationLogs))
+    } catch (error) {
+      console.error('Error saving validationLogs to localStorage:', error)
+    }
+  }, [validationLogs])
 
   // Master Data - Pulsa CRUD handlers
   const handleAddProduct = (newProduct) => {
