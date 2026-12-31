@@ -48,7 +48,7 @@ routes/ -> middleware/ (Auth, RBAC, Zod Validate, Rate Limit) -> controllers/ ->
    npm run dev   # development (nodemon)
    npm start     # production
    ```
-   Base URL default: `http://localhost:4000/api/v1`
+   Base URL default: `http://localhost:4001/api/v1`
 
 ## Daftar Endpoint (`/api/v1`)
 
@@ -80,7 +80,7 @@ routes/ -> middleware/ (Auth, RBAC, Zod Validate, Rate Limit) -> controllers/ ->
 | `GET` | `/validation-logs` | Ya | Admin, Operator | Audit trail validasi transaksi |
 
 ## Panduan Singkat Integrasi Frontend (Tahap Terpisah)
-- Ganti penyimpanan `localStorage` pada `src/App.jsx` dengan HTTP client (`fetch`/axios) mengarah ke `VITE_API_BASE_URL` (contoh `http://localhost:4000/api/v1`).
+- Ganti penyimpanan `localStorage` pada `src/App.jsx` dengan HTTP client (`fetch`/axios) mengarah ke `VITE_API_BASE_URL` (contoh `http://localhost:4001/api/v1`).
 - Sertakan header `Authorization: Bearer <token>` pada setiap request setelah login dan tangani status `401` dengan redirect ke halaman login.
 - Gunakan header `Idempotency-Key` (UUID per submit form) saat memanggil `POST /transactions` agar retry jaringan tidak menciptakan transaksi ganda.
 - Format payload & respons JSON telah diselaraskan dengan properti frontend (`id`, `provider`, `nominal`, `price`, `stock`, `updated`, `name`, `phone`, `tag`, `customer`, `product`, `amount`, `costPrice`, `margin`, `status`, `operator`, `transaksi_id`, `validator_id`, `status_sebelum`, `status_sesudah`, `catatan`).
@@ -92,3 +92,4 @@ routes/ -> middleware/ (Auth, RBAC, Zod Validate, Rate Limit) -> controllers/ ->
 - Error internal & stack trace disembunyikan ketika `NODE_ENV=production`.
 - Tidak mencakup integrasi provider pulsa nyata, payment gateway, refresh token, atau *multi-tenant*.
 - Pastikan **mengganti** `JWT_SECRET`, kredensial database, dan kata sandi akun sebelum digunakan di luar lingkungan lokal/demo.
+

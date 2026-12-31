@@ -1,0 +1,18 @@
+$kind: http-request
+url: "{{baseUrl}}/api/v1/invoices"
+method: POST
+headers:
+  Authorization: Bearer {{token}}
+  Content-Type: application/json
+body:
+  type: json
+  content: |-
+    {
+      "customerId": "{{customerId}}",
+      "note": "Pesanan uji Postman",
+      "qty": 2,
+      "price": 10000,
+      "date": "2026-12-29",
+      "due": "2027-01-05"
+    }
+order: 2000

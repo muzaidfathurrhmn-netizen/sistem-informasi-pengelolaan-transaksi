@@ -1,0 +1,11 @@
+$kind: http-request
+url: "{{baseUrl}}/api/v1/invoices?q=&status=Semua status&page=1&limit=20"
+method: GET
+headers:
+  Authorization: Bearer {{token}}
+queryParams:
+  q: ""
+  status: Semua status
+  page: "1"
+  limit: "20"
+order: 1000

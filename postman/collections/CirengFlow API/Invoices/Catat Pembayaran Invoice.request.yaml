@@ -1,0 +1,15 @@
+$kind: http-request
+url: "{{baseUrl}}/api/v1/invoices/{{invoiceNumber}}/payments"
+method: POST
+headers:
+  Authorization: Bearer {{token}}
+  Content-Type: application/json
+body:
+  type: json
+  content: |-
+    {
+      "amount": 5000,
+      "date": "2026-12-29",
+      "method": "Tunai"
+    }
+order: 5000

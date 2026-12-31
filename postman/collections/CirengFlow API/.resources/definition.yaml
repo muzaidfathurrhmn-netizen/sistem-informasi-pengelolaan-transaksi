@@ -1,0 +1,9 @@
+$kind: collection
+description: Postman Collection untuk REST API CirengFlow. Base URL dan kredensial diisi melalui Collection Variables. Jalankan Login terlebih dahulu untuk menyimpan token otomatis.
+variables:
+  baseUrl: http://localhost:4000
+  username: ISI_USERNAME_ADMIN
+  password: ISI_PASSWORD_ADMIN
+  token: ""
+  customerId: "1"
+  invoiceNumber: INV-2610-001

@@ -1,0 +1,15 @@
+$kind: http-request
+url: "{{baseUrl}}/api/v1/customers/{{customerId}}"
+method: PUT
+headers:
+  Authorization: Bearer {{token}}
+  Content-Type: application/json
+body:
+  type: json
+  content: |-
+    {
+      "name": "Pelanggan Uji Postman",
+      "phone": "081234567890",
+      "address": "Alamat diperbarui"
+    }
+order: 4000

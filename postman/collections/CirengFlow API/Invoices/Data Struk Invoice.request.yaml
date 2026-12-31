@@ -1,0 +1,6 @@
+$kind: http-request
+url: "{{baseUrl}}/api/v1/invoices/{{invoiceNumber}}/receipt"
+method: GET
+headers:
+  Authorization: Bearer {{token}}
+order: 4000

@@ -1,0 +1,8 @@
+ID Transaksi,Tanggal,Pelanggan,Nomor Tujuan,Produk,Qty,Nominal,Harga Modal,Margin,Status,Operator,Catatan,Alasan Penolakan
+TRX-261228-4010,2026-12-28 07:46:04,PT Sinar Abadi,0812••••8821,Telkomsel 50.000,1,50000,48500,1500,Gagal,Nadia,Pengujian transaksi reject.,Nomor tujuan tidak dapat diverifikasi. — Sudah dikonfirmasi ulang ke pelanggan.
+TRX-261228-9800,2026-12-28 07:42:34,PT Sinar Abadi,0812••••8821,Telkomsel 50.000,2,100000,97000,3000,Berhasil,Nadia,Pembelian voucher bulanan cabang.,
+TRX-261102-0081,2026-11-02 09:42:00,PT Sinar Abadi,0812••••8821,Telkomsel 50.000,1,50000,48500,1500,Berhasil,Nadia,,
+TRX-261102-0080,2026-11-02 09:28:00,CV Maju Jaya,0857••••1204,XL 25.000,1,25000,24200,800,Menunggu,Rizky,,
+TRX-261102-0079,2026-11-02 09:14:00,Toko Berkah,0821••••4432,Indosat 100.000,1,100000,97800,2200,Berhasil,Nadia,,
+TRX-261102-0078,2026-11-02 08:56:00,PT Sinar Abadi,0812••••8821,Telkomsel 20.000,1,20000,19500,500,Gagal,Rizky,,Nomor tujuan berada dalam masa tenggang operator.
+TRX-261101-0077,2026-11-01 16:20:00,Koperasi Sejahtera,0895••••0091,Tri 50.000,1,50000,48700,1300,Berhasil,Nadia,,

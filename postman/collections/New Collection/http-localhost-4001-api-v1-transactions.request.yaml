@@ -1,0 +1,23 @@
+$kind: http-request
+name: http://localhost:4001/api/v1/transactions
+description: ""
+url: http://localhost:4001/api/v1/transactions
+method: POST
+headers:
+  "": postman-test-001
+body:
+  type: json
+  content: "{\r
+
+    \  \"PLS-005\": \"PLS-001\",\r
+
+    \  \"destinationNumberId\": \"NTJ-001\",\r
+
+    \  \"qty\": 1\r
+
+    }"
+auth:
+  type: bearer
+  credentials:
+    token: "{{json_web_token_150f}}"
+order: 1000

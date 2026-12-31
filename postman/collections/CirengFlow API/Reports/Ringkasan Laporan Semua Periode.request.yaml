@@ -1,0 +1,8 @@
+$kind: http-request
+url: "{{baseUrl}}/api/v1/reports/summary?period=all"
+method: GET
+headers:
+  Authorization: Bearer {{token}}
+queryParams:
+  period: all
+order: 1000

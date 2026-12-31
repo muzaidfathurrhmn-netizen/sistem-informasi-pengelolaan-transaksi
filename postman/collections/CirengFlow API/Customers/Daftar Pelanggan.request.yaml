@@ -1,0 +1,8 @@
+$kind: http-request
+url: "{{baseUrl}}/api/v1/customers?q="
+method: GET
+headers:
+  Authorization: Bearer {{token}}
+queryParams:
+  q: ""
+order: 1000

@@ -1,0 +1,13 @@
+# Use this workspace to collaborate
+workspace:
+  id: 349e925f-fd4a-422e-86c5-d00d9ba2f0c9
+
+cloudResources:
+  collections:
+    ../postman/collections/CirengFlow API: 7643e5ad-8b36-46c3-a048-b5fe6536a427
+
+# All resources in the `postman/` folder are automatically registered in Local View.
+# Point to additional files outside the `postman/` folder to register them individually. Example:
+#localResources:
+#  collections:
+#    - ../tests/E2E Test Collection/

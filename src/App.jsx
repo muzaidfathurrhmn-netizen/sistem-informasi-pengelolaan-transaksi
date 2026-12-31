@@ -55,6 +55,7 @@ export default function App() {
   }
 
   const handleLogout = () => {
+    localStorage.removeItem('arus_token')
     setLoggedIn(false)
     setCurrentUser(null)
     setPage('Dashboard')

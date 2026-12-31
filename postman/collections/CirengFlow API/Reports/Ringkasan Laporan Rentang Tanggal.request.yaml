@@ -1,0 +1,10 @@
+$kind: http-request
+url: "{{baseUrl}}/api/v1/reports/summary?period=range&start=2026-10-01&end=2026-10-31"
+method: GET
+headers:
+  Authorization: Bearer {{token}}
+queryParams:
+  period: range
+  start: 2026-10-01
+  end: 2026-10-31
+order: 2000

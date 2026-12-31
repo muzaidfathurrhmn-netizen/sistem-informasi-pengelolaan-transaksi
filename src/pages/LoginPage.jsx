@@ -1,3 +1,4 @@
+import { loginApi } from '../services/api'
 import React, { useState } from 'react'
 import { Zap, ChevronRight, Lock, Mail, AlertCircle, Shield, UserCheck } from 'lucide-react'
 import { Field } from '../components/common/Field'
@@ -20,30 +21,20 @@ export function LoginPage({ onLogin }) {
     setError('')
   }
 
-  const handleSubmit = (e) => {
-    e.preventDefault()
-    const cleanEmail = email.trim().toLowerCase()
-    const cleanPassword = password.trim()
+  const handleSubmit = async (e) => {
+  e.preventDefault()
+  setError('')
 
-    // Validasi simulasi role akun
-    if (cleanEmail === 'admin@arus.id' && cleanPassword === 'admin123') {
-      setError('')
-      onLogin({
-        email: 'admin@arus.id',
-        name: 'Admin Demo',
-        role: 'Admin',
-      })
-    } else if (cleanEmail === 'operator@arus.id' && cleanPassword === 'operator123') {
-      setError('')
-      onLogin({
-        email: 'operator@arus.id',
-        name: 'Nadia (Operator)',
-        role: 'Operator',
-      })
-    } else {
-      setError('Kredensial tidak cocok. Silakan gunakan akun demo Admin atau Operator yang tersedia.')
-    }
+  try {
+    const result = await loginApi(email.trim(), password)
+
+    localStorage.setItem('arus_token', result.token)
+
+    onLogin(result.user)
+  } catch (err) {
+    setError(err.message || 'Login gagal. Periksa email dan kata sandi.')
   }
+}
 
   return (
     <div className="grid min-h-screen place-items-center bg-ink p-4">
